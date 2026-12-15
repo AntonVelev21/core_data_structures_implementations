@@ -18,11 +18,16 @@ class Stack:
 
     def pop(self):
         if self._list.head:
+            returned = self._list.head
             if self._list.head.next:
                 self._list.head = self._list.head.next
             else:
                 self._list.head = None
 
+            self.stack_size -= 1
+            return returned.value
+        else:
+            raise IndexError('Can not pop() from empty stack')
 
     def peek(self):
         return self._list.head.value if self._list.head else None
@@ -34,15 +39,3 @@ class Stack:
 
     def size(self):
         return self.stack_size
-
-
-a = Node(1)
-
-
-stack = Stack()
-stack.push(a)
-stack.push(2)
-print(stack.size())
-
-print(stack.peek())
-
