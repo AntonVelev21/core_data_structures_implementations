@@ -7,54 +7,56 @@ class Node:
 class LinkedList:
     def __init__(self, head: Node=None):
         self.head = head
-        self.len = 1 if self.head else 0
 
-    # runs in O(1) time complexity in average
+    # runs in O(n) time complexity in average
     def append(self, value):
+        new_node = Node(value=value)
+
         if self.head is None:
-            self.head = value
+            self.head = new_node
 
         else:
             node = self.head
 
             while node.next:
                 node = node.next
-            node.next = value
+            node.next = new_node
 
-        self.len += 1
 
     # runs in O(1) time complexity in average
     def prepend(self, value):
+        new_node = Node(value=value)
+
         if self.head:
             node = self.head
-            self.head = value
+            self.head = new_node
             self.head.next = node
         else:
-            self.head = value
+            self.head = new_node
 
-        self.len += 1
 
     # runs in O(n) time complexity in average
     def insert_after(self, target, value):
+        new_node = Node(value=value)
+
         if self.head is None:
             raise ValueError('Inserting into an empty linked list is not possible!')
 
-        if self.head != target and self.head.next is None:
+        if self.head.value != target and self.head.next is None:
             raise ValueError('The target is not in the linked list!')
 
         node = self.head
         while True:
-            if node!= target:
+            if node.value != target:
                 if node.next is None:
                     raise ValueError('The target is not in the linked list!')
                 node = node.next
 
-            elif node == target:
+            elif node.value == target:
                 old_next = node.next
-                node.next = value
+                node.next = new_node
                 node = node.next
                 node.next = old_next
-                self.len += 1
                 break
 
     # runs in O(n) time complexity in average
@@ -65,20 +67,20 @@ class LinkedList:
                     self.head = self.head.next
                 else:
                     self.head = None
-                self.len += 1
 
             else:
                 if self.head.next:
                     node = self.head
-                    while True:
+                    while node.next:
                         if node.next.value == value:
-                            node.next = node.next.next
-                            self.len += 1
+                            if node.next.next:
+                                node.next = node.next.next
+                            else:
+                                node.next = None
                             break
-                        if node.next:
-                            node = node.next
-                        else:
-                            break
+
+                        node = node.next
+
 
     # returns with O(n) time complexity in average
     def find(self, value):
@@ -95,7 +97,23 @@ class LinkedList:
 
     # runs in O(n) time complexity in average
     def reverse(self):
-        ...
+        def helper(node):
+            # base case: empty list or last node
+            if node is None or node.next is None:
+                return node
+
+            # reverse everything after this node; new_head is the old last node
+            new_head = helper(node.next)
+
+            # node.next is now the tail of the reversed piece, so point it back at node
+            node.next.next = node
+            # cut node's old forward link, otherwise you'd get a cycle
+            node.next = None
+
+            return new_head
+
+        self.head = helper(self.head)
+
 
 
     # runs in O(n) time complexity in average
@@ -111,28 +129,14 @@ class LinkedList:
                     break
         return array
 
-    #returns with O(1) time complexity
+    #returns with O(n) time complexity
     def __len__(self):
-        return self.len
+        list_len = 0
+        if self.head:
+            node = self.head
+            list_len += 1
+            while node.next:
+                list_len += 1
+                node = node.next
 
-a = Node(1)
-b = Node(2)
-c = Node(3)
-d = Node(4)
-e = Node(4)
-
-ls = LinkedList()
-ls.append(a)
-ls.append(b)
-ls.append(c)
-ls.insert_after(b, d)
-ls.prepend(e)
-
-
-print(ls.to_list())
-ls.reverse()
-print(ls.to_list())
-
-
-
-
+        return list_len
