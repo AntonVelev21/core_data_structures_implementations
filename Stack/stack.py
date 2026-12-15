@@ -1,0 +1,48 @@
+from Linked_List.linked_list import LinkedList, Node
+
+
+class Stack:
+    def __init__(self):
+        self._list = LinkedList()
+        self.stack_size = 0
+
+
+    def push(self, value):
+        node = Node(value)
+        if self._list.head:
+            node.next = self._list.head
+
+        self._list.head = node
+        self.stack_size += 1
+
+
+    def pop(self):
+        if self._list.head:
+            if self._list.head.next:
+                self._list.head = self._list.head.next
+            else:
+                self._list.head = None
+
+
+    def peek(self):
+        return self._list.head.value if self._list.head else None
+
+
+    def is_empty(self):
+        return self._list.head is None
+
+
+    def size(self):
+        return self.stack_size
+
+
+a = Node(1)
+
+
+stack = Stack()
+stack.push(a)
+stack.push(2)
+print(stack.size())
+
+print(stack.peek())
+
