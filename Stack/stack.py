@@ -27,10 +27,13 @@ class Stack:
             self.stack_size -= 1
             return returned.value
         else:
-            raise IndexError('Can not pop() from empty stack')
+            raise IndexError('Can not use pop() on an empty stack!')
 
     def peek(self):
-        return self._list.head.value if self._list.head else None
+        if self._list.head:
+            return self._list.head.value
+
+        raise IndexError('Can not use peek() on an empty stack!')
 
 
     def is_empty(self):
